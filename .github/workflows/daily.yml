@@ -1,0 +1,34 @@
+name: daily-puzzle
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # 00:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install httpx pydantic
+      - name: Build daily puzzle
+        working-directory: pipeline
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python build_daily.py --report
+      - name: Commit public artifact (never the answers file)
+        run: |
+          git config user.name "rank-inspector-bot"
+          git config user.email "bot@rankinspector.gg"
+          git add 'public-data/daily/*.json' ':!public-data/daily/answers-*.json'
+          git diff --cached --quiet || git commit -m "daily puzzle $(date -u +%F)"
+          git push

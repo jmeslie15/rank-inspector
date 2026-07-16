@@ -1,0 +1,33 @@
+name: weekly-baselines
+
+on:
+  schedule:
+    - cron: '0 2 * * 0' # Sundays 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install httpx pydantic
+      - name: Harvest baselines
+        working-directory: pipeline
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: |
+          python harvest_baselines.py --platforms KR,EUW1,NA1,SG2,BR1,JP1 \
+            --players-per-tier 4 --matches-per-player 2
+      - name: Commit baselines
+        run: |
+          git config user.name "rank-inspector-bot"
+          git config user.email "bot@rankinspector.gg"
+          git add data/baselines.json
+          git diff --cached --quiet || git commit -m "weekly baselines $(date -u +%F)"
+          git push

@@ -1,0 +1,58 @@
+@import '@fontsource/chakra-petch/400.css';
+@import '@fontsource/chakra-petch/600.css';
+@import '@fontsource/chakra-petch/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --line: #232f45;
+  --gold: #c8aa6e;
+  --teal: #0ac8b9;
+  --blood: #e8434e;
+  --victory: #3ddc97;
+  --text: #e6e9f2;
+  --text-dim: #8a93a8;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html.big-ui {
+  font-size: 125%;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* subtle case-file paper grain */
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
