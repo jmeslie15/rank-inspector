@@ -1,0 +1,1751 @@
+{
+  "puzzleId": 44,
+  "date": "2026-07-18",
+  "games": [
+    {
+      "gameKey": "44-1",
+      "patch": "16.13",
+      "durationSec": 1879,
+      "teams": [
+        {
+          "side": "blue",
+          "win": false,
+          "objectives": {
+            "drakes": [
+              "infernal",
+              "ocean"
+            ],
+            "heralds": 1,
+            "barons": 1,
+            "towers": 7
+          },
+          "goldDiffAt14": -1619,
+          "players": [
+            {
+              "slot": "B1",
+              "role": "TOP",
+              "championId": 904,
+              "champion": "Zaahen",
+              "kills": 4,
+              "deaths": 8,
+              "assists": 6,
+              "cs": 189,
+              "csPerMin": 6.0,
+              "gold": 10901,
+              "dmgToChamps": 21521,
+              "dmgTaken": 46770,
+              "visionScore": 22,
+              "wardsPlaced": 7,
+              "wardsKilled": 1,
+              "controlWards": 1,
+              "kpPct": 28,
+              "items": [
+                6610,
+                6631,
+                2019,
+                3133,
+                3047,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            },
+            {
+              "slot": "B2",
+              "role": "JUNGLE",
+              "championId": 107,
+              "champion": "Rengar",
+              "kills": 9,
+              "deaths": 8,
+              "assists": 8,
+              "cs": 179,
+              "csPerMin": 5.7,
+              "gold": 14324,
+              "dmgToChamps": 25866,
+              "dmgTaken": 37414,
+              "visionScore": 42,
+              "wardsPlaced": 13,
+              "wardsKilled": 5,
+              "controlWards": 7,
+              "kpPct": 47,
+              "items": [
+                3814,
+                6698,
+                2055,
+                3158,
+                3179,
+                3033
+              ],
+              "spells": [
+                "Flash",
+                "Smite"
+              ]
+            },
+            {
+              "slot": "B3",
+              "role": "MIDDLE",
+              "championId": 45,
+              "champion": "Veigar",
+              "kills": 10,
+              "deaths": 6,
+              "assists": 5,
+              "cs": 283,
+              "csPerMin": 9.0,
+              "gold": 16981,
+              "dmgToChamps": 31269,
+              "dmgTaken": 19264,
+              "visionScore": 32,
+              "wardsPlaced": 8,
+              "wardsKilled": 4,
+              "controlWards": 0,
+              "kpPct": 42,
+              "items": [
+                3171,
+                3040,
+                3152,
+                3137,
+                3089,
+                3102
+              ],
+              "spells": [
+                "Teleport",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B4",
+              "role": "BOTTOM",
+              "championId": 895,
+              "champion": "Nilah",
+              "kills": 8,
+              "deaths": 10,
+              "assists": 7,
+              "cs": 217,
+              "csPerMin": 6.9,
+              "gold": 15440,
+              "dmgToChamps": 25476,
+              "dmgTaken": 29081,
+              "visionScore": 17,
+              "wardsPlaced": 2,
+              "wardsKilled": 5,
+              "controlWards": 0,
+              "kpPct": 42,
+              "items": [
+                3033,
+                6676,
+                3031,
+                1033,
+                6673,
+                3067
+              ],
+              "spells": [
+                "Barrier",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B5",
+              "role": "UTILITY",
+              "championId": 1,
+              "champion": "Annie",
+              "kills": 5,
+              "deaths": 5,
+              "assists": 7,
+              "cs": 59,
+              "csPerMin": 1.9,
+              "gold": 11188,
+              "dmgToChamps": 17726,
+              "dmgTaken": 19981,
+              "visionScore": 120,
+              "wardsPlaced": 44,
+              "wardsKilled": 14,
+              "controlWards": 12,
+              "kpPct": 33,
+              "items": [
+                3158,
+                3871,
+                3152,
+                3116,
+                3916,
+                4646
+              ],
+              "spells": [
+                "Ignite",
+                "Flash"
+              ]
+            }
+          ]
+        },
+        {
+          "side": "red",
+          "win": true,
+          "objectives": {
+            "drakes": [
+              "mountain",
+              "ocean",
+              "ocean"
+            ],
+            "heralds": 0,
+            "barons": 1,
+            "towers": 7
+          },
+          "goldDiffAt14": 1619,
+          "players": [
+            {
+              "slot": "R1",
+              "role": "TOP",
+              "championId": 67,
+              "champion": "Vayne",
+              "kills": 0,
+              "deaths": 10,
+              "assists": 7,
+              "cs": 253,
+              "csPerMin": 8.1,
+              "gold": 11909,
+              "dmgToChamps": 20922,
+              "dmgTaken": 29389,
+              "visionScore": 38,
+              "wardsPlaced": 13,
+              "wardsKilled": 2,
+              "controlWards": 1,
+              "kpPct": 19,
+              "items": [
+                1086,
+                3073,
+                3508,
+                3144,
+                3006,
+                1038
+              ],
+              "spells": [
+                "Exhaust",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R2",
+              "role": "JUNGLE",
+              "championId": 234,
+              "champion": "Viego",
+              "kills": 10,
+              "deaths": 6,
+              "assists": 4,
+              "cs": 245,
+              "csPerMin": 7.8,
+              "gold": 17161,
+              "dmgToChamps": 22402,
+              "dmgTaken": 33054,
+              "visionScore": 23,
+              "wardsPlaced": 4,
+              "wardsKilled": 3,
+              "controlWards": 6,
+              "kpPct": 38,
+              "items": [
+                6676,
+                6672,
+                3036,
+                3047,
+                3026,
+                1036
+              ],
+              "spells": [
+                "Smite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R3",
+              "role": "MIDDLE",
+              "championId": 517,
+              "champion": "Sylas",
+              "kills": 20,
+              "deaths": 9,
+              "assists": 4,
+              "cs": 236,
+              "csPerMin": 7.5,
+              "gold": 18729,
+              "dmgToChamps": 51608,
+              "dmgTaken": 42793,
+              "visionScore": 35,
+              "wardsPlaced": 14,
+              "wardsKilled": 2,
+              "controlWards": 0,
+              "kpPct": 65,
+              "items": [
+                4645,
+                3152,
+                4646,
+                3102,
+                3089,
+                3175
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            },
+            {
+              "slot": "R4",
+              "role": "BOTTOM",
+              "championId": 81,
+              "champion": "Ezreal",
+              "kills": 5,
+              "deaths": 4,
+              "assists": 10,
+              "cs": 288,
+              "csPerMin": 9.2,
+              "gold": 16541,
+              "dmgToChamps": 23419,
+              "dmgTaken": 24442,
+              "visionScore": 18,
+              "wardsPlaced": 7,
+              "wardsKilled": 2,
+              "controlWards": 0,
+              "kpPct": 41,
+              "items": [
+                1055,
+                3133,
+                6694,
+                3078,
+                3042,
+                3161
+              ],
+              "spells": [
+                "Flash",
+                "Exhaust"
+              ]
+            },
+            {
+              "slot": "R5",
+              "role": "UTILITY",
+              "championId": 147,
+              "champion": "Seraphine",
+              "kills": 2,
+              "deaths": 7,
+              "assists": 11,
+              "cs": 41,
+              "csPerMin": 1.3,
+              "gold": 9521,
+              "dmgToChamps": 8970,
+              "dmgTaken": 23486,
+              "visionScore": 95,
+              "wardsPlaced": 39,
+              "wardsKilled": 12,
+              "controlWards": 7,
+              "kpPct": 35,
+              "items": [
+                3158,
+                3871,
+                3070,
+                3116,
+                4005,
+                3114
+              ],
+              "spells": [
+                "Flash",
+                "Heal"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameKey": "44-2",
+      "patch": "16.13",
+      "durationSec": 2117,
+      "teams": [
+        {
+          "side": "blue",
+          "win": true,
+          "objectives": {
+            "drakes": [
+              "ocean",
+              "ocean"
+            ],
+            "heralds": 1,
+            "barons": 1,
+            "towers": 11
+          },
+          "goldDiffAt14": 672,
+          "players": [
+            {
+              "slot": "B1",
+              "role": "TOP",
+              "championId": 86,
+              "champion": "Garen",
+              "kills": 12,
+              "deaths": 7,
+              "assists": 4,
+              "cs": 315,
+              "csPerMin": 8.9,
+              "gold": 19216,
+              "dmgToChamps": 32235,
+              "dmgTaken": 55070,
+              "visionScore": 20,
+              "wardsPlaced": 7,
+              "wardsKilled": 4,
+              "controlWards": 0,
+              "kpPct": 67,
+              "items": [
+                6631,
+                3006,
+                3046,
+                3742,
+                3053,
+                4401
+              ],
+              "spells": [
+                "Ignite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B2",
+              "role": "JUNGLE",
+              "championId": 131,
+              "champion": "Diana",
+              "kills": 1,
+              "deaths": 9,
+              "assists": 7,
+              "cs": 225,
+              "csPerMin": 6.4,
+              "gold": 13220,
+              "dmgToChamps": 14633,
+              "dmgTaken": 31045,
+              "visionScore": 43,
+              "wardsPlaced": 8,
+              "wardsKilled": 11,
+              "controlWards": 7,
+              "kpPct": 33,
+              "items": [
+                2055,
+                2420,
+                3020,
+                4633,
+                2510,
+                3115
+              ],
+              "spells": [
+                "Smite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B3",
+              "role": "MIDDLE",
+              "championId": 950,
+              "champion": "Naafiri",
+              "kills": 6,
+              "deaths": 3,
+              "assists": 1,
+              "cs": 250,
+              "csPerMin": 7.1,
+              "gold": 13480,
+              "dmgToChamps": 30923,
+              "dmgTaken": 32701,
+              "visionScore": 30,
+              "wardsPlaced": 8,
+              "wardsKilled": 7,
+              "controlWards": 2,
+              "kpPct": 29,
+              "items": [
+                3168,
+                6699,
+                1036,
+                3026,
+                3814,
+                1036
+              ],
+              "spells": [
+                "Ignite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B4",
+              "role": "BOTTOM",
+              "championId": 15,
+              "champion": "Sivir",
+              "kills": 4,
+              "deaths": 1,
+              "assists": 4,
+              "cs": 298,
+              "csPerMin": 8.4,
+              "gold": 14897,
+              "dmgToChamps": 21597,
+              "dmgTaken": 19352,
+              "visionScore": 41,
+              "wardsPlaced": 15,
+              "wardsKilled": 7,
+              "controlWards": 1,
+              "kpPct": 33,
+              "items": [
+                3032,
+                3508,
+                6675,
+                3031,
+                1036,
+                1036
+              ],
+              "spells": [
+                "Barrier",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B5",
+              "role": "UTILITY",
+              "championId": 143,
+              "champion": "Zyra",
+              "kills": 1,
+              "deaths": 6,
+              "assists": 10,
+              "cs": 56,
+              "csPerMin": 1.6,
+              "gold": 9942,
+              "dmgToChamps": 23597,
+              "dmgTaken": 17824,
+              "visionScore": 87,
+              "wardsPlaced": 39,
+              "wardsKilled": 9,
+              "controlWards": 7,
+              "kpPct": 46,
+              "items": [
+                3158,
+                3871,
+                3916,
+                1052,
+                3116,
+                2503
+              ],
+              "spells": [
+                "Heal",
+                "Flash"
+              ]
+            }
+          ]
+        },
+        {
+          "side": "red",
+          "win": false,
+          "objectives": {
+            "drakes": [
+              "cloud",
+              "hextech",
+              "ocean"
+            ],
+            "heralds": 0,
+            "barons": 0,
+            "towers": 3
+          },
+          "goldDiffAt14": -672,
+          "players": [
+            {
+              "slot": "R1",
+              "role": "TOP",
+              "championId": 901,
+              "champion": "Smolder",
+              "kills": 8,
+              "deaths": 9,
+              "assists": 3,
+              "cs": 295,
+              "csPerMin": 8.4,
+              "gold": 15853,
+              "dmgToChamps": 40773,
+              "dmgTaken": 30453,
+              "visionScore": 21,
+              "wardsPlaced": 12,
+              "wardsKilled": 1,
+              "controlWards": 0,
+              "kpPct": 42,
+              "items": [
+                3035,
+                3009,
+                6699,
+                3508,
+                3161,
+                3094
+              ],
+              "spells": [
+                "Teleport",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R2",
+              "role": "JUNGLE",
+              "championId": 203,
+              "champion": "Kindred",
+              "kills": 7,
+              "deaths": 3,
+              "assists": 10,
+              "cs": 239,
+              "csPerMin": 6.8,
+              "gold": 14752,
+              "dmgToChamps": 29354,
+              "dmgTaken": 32595,
+              "visionScore": 65,
+              "wardsPlaced": 7,
+              "wardsKilled": 16,
+              "controlWards": 5,
+              "kpPct": 65,
+              "items": [
+                3047,
+                3143,
+                6672,
+                3078,
+                3302,
+                1057
+              ],
+              "spells": [
+                "Flash",
+                "Smite"
+              ]
+            },
+            {
+              "slot": "R3",
+              "role": "MIDDLE",
+              "championId": 127,
+              "champion": "Lissandra",
+              "kills": 5,
+              "deaths": 5,
+              "assists": 7,
+              "cs": 240,
+              "csPerMin": 6.8,
+              "gold": 12585,
+              "dmgToChamps": 20697,
+              "dmgTaken": 34378,
+              "visionScore": 37,
+              "wardsPlaced": 18,
+              "wardsKilled": 5,
+              "controlWards": 6,
+              "kpPct": 46,
+              "items": [
+                2055,
+                3145,
+                3157,
+                4645,
+                3118,
+                3175
+              ],
+              "spells": [
+                "Flash",
+                "Teleport"
+              ]
+            },
+            {
+              "slot": "R4",
+              "role": "BOTTOM",
+              "championId": 235,
+              "champion": "Senna",
+              "kills": 3,
+              "deaths": 4,
+              "assists": 9,
+              "cs": 226,
+              "csPerMin": 6.4,
+              "gold": 13982,
+              "dmgToChamps": 17523,
+              "dmgTaken": 24331,
+              "visionScore": 24,
+              "wardsPlaced": 11,
+              "wardsKilled": 5,
+              "controlWards": 3,
+              "kpPct": 46,
+              "items": [
+                1120,
+                3042,
+                2019,
+                1038,
+                3071,
+                3087
+              ],
+              "spells": [
+                "Flash",
+                "Barrier"
+              ]
+            },
+            {
+              "slot": "R5",
+              "role": "UTILITY",
+              "championId": 3,
+              "champion": "Galio",
+              "kills": 3,
+              "deaths": 4,
+              "assists": 9,
+              "cs": 62,
+              "csPerMin": 1.8,
+              "gold": 9772,
+              "dmgToChamps": 13610,
+              "dmgTaken": 25743,
+              "visionScore": 98,
+              "wardsPlaced": 42,
+              "wardsKilled": 8,
+              "controlWards": 8,
+              "kpPct": 46,
+              "items": [
+                3876,
+                3190,
+                3158,
+                4005,
+                3109,
+                1028
+              ],
+              "spells": [
+                "Heal",
+                "Flash"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameKey": "44-3",
+      "patch": "16.14",
+      "durationSec": 1642,
+      "teams": [
+        {
+          "side": "blue",
+          "win": true,
+          "objectives": {
+            "drakes": [
+              "mountain",
+              "infernal",
+              "infernal"
+            ],
+            "heralds": 1,
+            "barons": 1,
+            "towers": 10
+          },
+          "goldDiffAt14": 1362,
+          "players": [
+            {
+              "slot": "B1",
+              "role": "TOP",
+              "championId": 223,
+              "champion": "TahmKench",
+              "kills": 13,
+              "deaths": 1,
+              "assists": 10,
+              "cs": 173,
+              "csPerMin": 6.3,
+              "gold": 13546,
+              "dmgToChamps": 19990,
+              "dmgTaken": 38735,
+              "visionScore": 23,
+              "wardsPlaced": 9,
+              "wardsKilled": 0,
+              "controlWards": 0,
+              "kpPct": 59,
+              "items": [
+                1054,
+                3084,
+                3047,
+                3068,
+                3110,
+                3211
+              ],
+              "spells": [
+                "Teleport",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B2",
+              "role": "JUNGLE",
+              "championId": 62,
+              "champion": "MonkeyKing",
+              "kills": 14,
+              "deaths": 2,
+              "assists": 5,
+              "cs": 231,
+              "csPerMin": 8.4,
+              "gold": 16295,
+              "dmgToChamps": 29778,
+              "dmgTaken": 25938,
+              "visionScore": 20,
+              "wardsPlaced": 3,
+              "wardsKilled": 4,
+              "controlWards": 0,
+              "kpPct": 49,
+              "items": [
+                6696,
+                3078,
+                3009,
+                3156,
+                6333,
+                1036
+              ],
+              "spells": [
+                "Flash",
+                "Smite"
+              ]
+            },
+            {
+              "slot": "B3",
+              "role": "MIDDLE",
+              "championId": 3,
+              "champion": "Galio",
+              "kills": 6,
+              "deaths": 5,
+              "assists": 12,
+              "cs": 176,
+              "csPerMin": 6.4,
+              "gold": 11188,
+              "dmgToChamps": 22042,
+              "dmgTaken": 26524,
+              "visionScore": 14,
+              "wardsPlaced": 5,
+              "wardsKilled": 2,
+              "controlWards": 0,
+              "kpPct": 46,
+              "items": [
+                3152,
+                3157,
+                4005,
+                1056,
+                0,
+                3175
+              ],
+              "spells": [
+                "Ignite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B4",
+              "role": "BOTTOM",
+              "championId": 51,
+              "champion": "Caitlyn",
+              "kills": 6,
+              "deaths": 2,
+              "assists": 9,
+              "cs": 179,
+              "csPerMin": 6.5,
+              "gold": 12503,
+              "dmgToChamps": 26176,
+              "dmgTaken": 16419,
+              "visionScore": 18,
+              "wardsPlaced": 8,
+              "wardsKilled": 2,
+              "controlWards": 0,
+              "kpPct": 38,
+              "items": [
+                2523,
+                3094,
+                3031,
+                0,
+                1086,
+                0
+              ],
+              "spells": [
+                "Barrier",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B5",
+              "role": "UTILITY",
+              "championId": 37,
+              "champion": "Sona",
+              "kills": 0,
+              "deaths": 5,
+              "assists": 21,
+              "cs": 26,
+              "csPerMin": 1.0,
+              "gold": 8289,
+              "dmgToChamps": 8715,
+              "dmgTaken": 11714,
+              "visionScore": 67,
+              "wardsPlaced": 28,
+              "wardsKilled": 3,
+              "controlWards": 5,
+              "kpPct": 54,
+              "items": [
+                2065,
+                2031,
+                3877,
+                3504,
+                3047,
+                1058
+              ],
+              "spells": [
+                "Flash",
+                "Barrier"
+              ]
+            }
+          ]
+        },
+        {
+          "side": "red",
+          "win": false,
+          "objectives": {
+            "drakes": [
+              "cloud"
+            ],
+            "heralds": 0,
+            "barons": 0,
+            "towers": 2
+          },
+          "goldDiffAt14": -1362,
+          "players": [
+            {
+              "slot": "R1",
+              "role": "TOP",
+              "championId": 67,
+              "champion": "Vayne",
+              "kills": 1,
+              "deaths": 10,
+              "assists": 5,
+              "cs": 148,
+              "csPerMin": 5.4,
+              "gold": 8237,
+              "dmgToChamps": 18913,
+              "dmgTaken": 20262,
+              "visionScore": 21,
+              "wardsPlaced": 10,
+              "wardsKilled": 1,
+              "controlWards": 0,
+              "kpPct": 40,
+              "items": [
+                3124,
+                3009,
+                3153,
+                0,
+                0,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            },
+            {
+              "slot": "R2",
+              "role": "JUNGLE",
+              "championId": 131,
+              "champion": "Diana",
+              "kills": 4,
+              "deaths": 9,
+              "assists": 4,
+              "cs": 158,
+              "csPerMin": 5.8,
+              "gold": 9695,
+              "dmgToChamps": 16127,
+              "dmgTaken": 33822,
+              "visionScore": 11,
+              "wardsPlaced": 2,
+              "wardsKilled": 1,
+              "controlWards": 0,
+              "kpPct": 53,
+              "items": [
+                3152,
+                2421,
+                1082,
+                2510,
+                3020,
+                0
+              ],
+              "spells": [
+                "Smite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R3",
+              "role": "MIDDLE",
+              "championId": 61,
+              "champion": "Orianna",
+              "kills": 3,
+              "deaths": 7,
+              "assists": 5,
+              "cs": 177,
+              "csPerMin": 6.5,
+              "gold": 9592,
+              "dmgToChamps": 10930,
+              "dmgTaken": 28396,
+              "visionScore": 12,
+              "wardsPlaced": 8,
+              "wardsKilled": 1,
+              "controlWards": 0,
+              "kpPct": 53,
+              "items": [
+                3040,
+                6657,
+                3145,
+                3175,
+                3802,
+                1052
+              ],
+              "spells": [
+                "Teleport",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R4",
+              "role": "BOTTOM",
+              "championId": 21,
+              "champion": "MissFortune",
+              "kills": 3,
+              "deaths": 7,
+              "assists": 7,
+              "cs": 218,
+              "csPerMin": 8.0,
+              "gold": 12582,
+              "dmgToChamps": 22247,
+              "dmgTaken": 19280,
+              "visionScore": 16,
+              "wardsPlaced": 7,
+              "wardsKilled": 2,
+              "controlWards": 0,
+              "kpPct": 67,
+              "items": [
+                1055,
+                6697,
+                6676,
+                3031,
+                3035,
+                0
+              ],
+              "spells": [
+                "Barrier",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R5",
+              "role": "UTILITY",
+              "championId": 235,
+              "champion": "Senna",
+              "kills": 4,
+              "deaths": 6,
+              "assists": 9,
+              "cs": 37,
+              "csPerMin": 1.4,
+              "gold": 9602,
+              "dmgToChamps": 21103,
+              "dmgTaken": 23419,
+              "visionScore": 70,
+              "wardsPlaced": 35,
+              "wardsKilled": 5,
+              "controlWards": 2,
+              "kpPct": 87,
+              "items": [
+                3071,
+                3009,
+                3087,
+                1037,
+                1038,
+                3877
+              ],
+              "spells": [
+                "Heal",
+                "Flash"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameKey": "44-4",
+      "patch": "16.13",
+      "durationSec": 1817,
+      "teams": [
+        {
+          "side": "blue",
+          "win": true,
+          "objectives": {
+            "drakes": [
+              "ocean",
+              "chemtech",
+              "chemtech"
+            ],
+            "heralds": 1,
+            "barons": 1,
+            "towers": 7
+          },
+          "goldDiffAt14": 2864,
+          "players": [
+            {
+              "slot": "B1",
+              "role": "TOP",
+              "championId": 86,
+              "champion": "Garen",
+              "kills": 3,
+              "deaths": 3,
+              "assists": 5,
+              "cs": 246,
+              "csPerMin": 8.1,
+              "gold": 12293,
+              "dmgToChamps": 22846,
+              "dmgTaken": 27499,
+              "visionScore": 23,
+              "wardsPlaced": 8,
+              "wardsKilled": 2,
+              "controlWards": 0,
+              "kpPct": 21,
+              "items": [
+                6631,
+                2021,
+                3047,
+                3033,
+                3046,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            },
+            {
+              "slot": "B2",
+              "role": "JUNGLE",
+              "championId": 9,
+              "champion": "FiddleSticks",
+              "kills": 6,
+              "deaths": 4,
+              "assists": 13,
+              "cs": 195,
+              "csPerMin": 6.4,
+              "gold": 13704,
+              "dmgToChamps": 19216,
+              "dmgTaken": 27144,
+              "visionScore": 71,
+              "wardsPlaced": 0,
+              "wardsKilled": 5,
+              "controlWards": 0,
+              "kpPct": 50,
+              "items": [
+                3020,
+                3157,
+                3118,
+                3165,
+                3147,
+                1052
+              ],
+              "spells": [
+                "Smite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B3",
+              "role": "MIDDLE",
+              "championId": 134,
+              "champion": "Syndra",
+              "kills": 11,
+              "deaths": 3,
+              "assists": 8,
+              "cs": 210,
+              "csPerMin": 6.9,
+              "gold": 14034,
+              "dmgToChamps": 34354,
+              "dmgTaken": 16551,
+              "visionScore": 30,
+              "wardsPlaced": 12,
+              "wardsKilled": 3,
+              "controlWards": 0,
+              "kpPct": 50,
+              "items": [
+                6655,
+                4645,
+                3170,
+                4646,
+                4630,
+                1026
+              ],
+              "spells": [
+                "Flash",
+                "Barrier"
+              ]
+            },
+            {
+              "slot": "B4",
+              "role": "BOTTOM",
+              "championId": 145,
+              "champion": "Kaisa",
+              "kills": 10,
+              "deaths": 5,
+              "assists": 7,
+              "cs": 236,
+              "csPerMin": 7.8,
+              "gold": 15043,
+              "dmgToChamps": 21433,
+              "dmgTaken": 21419,
+              "visionScore": 17,
+              "wardsPlaced": 8,
+              "wardsKilled": 3,
+              "controlWards": 1,
+              "kpPct": 45,
+              "items": [
+                6672,
+                3124,
+                3157,
+                3115,
+                1055,
+                1052
+              ],
+              "spells": [
+                "Barrier",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B5",
+              "role": "UTILITY",
+              "championId": 80,
+              "champion": "Pantheon",
+              "kills": 8,
+              "deaths": 9,
+              "assists": 10,
+              "cs": 32,
+              "csPerMin": 1.1,
+              "gold": 11014,
+              "dmgToChamps": 18893,
+              "dmgTaken": 28247,
+              "visionScore": 96,
+              "wardsPlaced": 35,
+              "wardsKilled": 12,
+              "controlWards": 2,
+              "kpPct": 47,
+              "items": [
+                3047,
+                3142,
+                3071,
+                3123,
+                3133,
+                3877
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            }
+          ]
+        },
+        {
+          "side": "red",
+          "win": false,
+          "objectives": {
+            "drakes": [
+              "hextech"
+            ],
+            "heralds": 0,
+            "barons": 0,
+            "towers": 3
+          },
+          "goldDiffAt14": -2864,
+          "players": [
+            {
+              "slot": "R1",
+              "role": "TOP",
+              "championId": 420,
+              "champion": "Illaoi",
+              "kills": 1,
+              "deaths": 7,
+              "assists": 2,
+              "cs": 244,
+              "csPerMin": 8.1,
+              "gold": 10738,
+              "dmgToChamps": 22670,
+              "dmgTaken": 34613,
+              "visionScore": 21,
+              "wardsPlaced": 8,
+              "wardsKilled": 0,
+              "controlWards": 1,
+              "kpPct": 12,
+              "items": [
+                1054,
+                6662,
+                3047,
+                1031,
+                3071,
+                1057
+              ],
+              "spells": [
+                "Flash",
+                "Teleport"
+              ]
+            },
+            {
+              "slot": "R2",
+              "role": "JUNGLE",
+              "championId": 19,
+              "champion": "Warwick",
+              "kills": 7,
+              "deaths": 8,
+              "assists": 4,
+              "cs": 169,
+              "csPerMin": 5.6,
+              "gold": 11764,
+              "dmgToChamps": 14558,
+              "dmgTaken": 41051,
+              "visionScore": 22,
+              "wardsPlaced": 4,
+              "wardsKilled": 2,
+              "controlWards": 2,
+              "kpPct": 46,
+              "items": [
+                3153,
+                6631,
+                3156,
+                0,
+                0,
+                3047
+              ],
+              "spells": [
+                "Flash",
+                "Smite"
+              ]
+            },
+            {
+              "slot": "R3",
+              "role": "MIDDLE",
+              "championId": 910,
+              "champion": "Hwei",
+              "kills": 7,
+              "deaths": 5,
+              "assists": 4,
+              "cs": 211,
+              "csPerMin": 7.0,
+              "gold": 11828,
+              "dmgToChamps": 22572,
+              "dmgTaken": 20543,
+              "visionScore": 39,
+              "wardsPlaced": 16,
+              "wardsKilled": 2,
+              "controlWards": 5,
+              "kpPct": 46,
+              "items": [
+                0,
+                6655,
+                3171,
+                3089,
+                4645,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Teleport"
+              ]
+            },
+            {
+              "slot": "R4",
+              "role": "BOTTOM",
+              "championId": 236,
+              "champion": "Lucian",
+              "kills": 9,
+              "deaths": 9,
+              "assists": 5,
+              "cs": 231,
+              "csPerMin": 7.6,
+              "gold": 14191,
+              "dmgToChamps": 23792,
+              "dmgTaken": 25824,
+              "visionScore": 19,
+              "wardsPlaced": 6,
+              "wardsKilled": 4,
+              "controlWards": 0,
+              "kpPct": 58,
+              "items": [
+                1086,
+                3508,
+                6675,
+                3031,
+                3035,
+                3123
+              ],
+              "spells": [
+                "Flash",
+                "Barrier"
+              ]
+            },
+            {
+              "slot": "R5",
+              "role": "UTILITY",
+              "championId": 267,
+              "champion": "Nami",
+              "kills": 0,
+              "deaths": 9,
+              "assists": 16,
+              "cs": 28,
+              "csPerMin": 0.9,
+              "gold": 8332,
+              "dmgToChamps": 5907,
+              "dmgTaken": 17265,
+              "visionScore": 84,
+              "wardsPlaced": 36,
+              "wardsKilled": 7,
+              "controlWards": 8,
+              "kpPct": 67,
+              "items": [
+                3870,
+                4005,
+                3158,
+                3504,
+                3067,
+                1052
+              ],
+              "spells": [
+                "Flash",
+                "Exhaust"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameKey": "44-5",
+      "patch": "16.13",
+      "durationSec": 1302,
+      "teams": [
+        {
+          "side": "blue",
+          "win": true,
+          "objectives": {
+            "drakes": [
+              "ocean",
+              "mountain",
+              "hextech"
+            ],
+            "heralds": 1,
+            "barons": 0,
+            "towers": 10
+          },
+          "goldDiffAt14": 6966,
+          "players": [
+            {
+              "slot": "B1",
+              "role": "TOP",
+              "championId": 104,
+              "champion": "Graves",
+              "kills": 9,
+              "deaths": 0,
+              "assists": 1,
+              "cs": 226,
+              "csPerMin": 10.4,
+              "gold": 12056,
+              "dmgToChamps": 19196,
+              "dmgTaken": 12847,
+              "visionScore": 17,
+              "wardsPlaced": 8,
+              "wardsKilled": 0,
+              "controlWards": 0,
+              "kpPct": 27,
+              "items": [
+                1055,
+                3508,
+                1001,
+                6676,
+                3036,
+                1038
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            },
+            {
+              "slot": "B2",
+              "role": "JUNGLE",
+              "championId": 254,
+              "champion": "Vi",
+              "kills": 6,
+              "deaths": 2,
+              "assists": 7,
+              "cs": 161,
+              "csPerMin": 7.4,
+              "gold": 9604,
+              "dmgToChamps": 7290,
+              "dmgTaken": 15896,
+              "visionScore": 16,
+              "wardsPlaced": 3,
+              "wardsKilled": 2,
+              "controlWards": 2,
+              "kpPct": 35,
+              "items": [
+                3071,
+                2055,
+                6610,
+                3111,
+                2019,
+                0
+              ],
+              "spells": [
+                "Smite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "B3",
+              "role": "MIDDLE",
+              "championId": 103,
+              "champion": "Ahri",
+              "kills": 6,
+              "deaths": 3,
+              "assists": 11,
+              "cs": 151,
+              "csPerMin": 7.0,
+              "gold": 8726,
+              "dmgToChamps": 19121,
+              "dmgTaken": 13948,
+              "visionScore": 23,
+              "wardsPlaced": 11,
+              "wardsKilled": 1,
+              "controlWards": 3,
+              "kpPct": 46,
+              "items": [
+                6655,
+                2503,
+                3175,
+                0,
+                1056,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Teleport"
+              ]
+            },
+            {
+              "slot": "B4",
+              "role": "BOTTOM",
+              "championId": 235,
+              "champion": "Senna",
+              "kills": 15,
+              "deaths": 2,
+              "assists": 8,
+              "cs": 177,
+              "csPerMin": 8.2,
+              "gold": 13727,
+              "dmgToChamps": 26454,
+              "dmgTaken": 13878,
+              "visionScore": 10,
+              "wardsPlaced": 7,
+              "wardsKilled": 0,
+              "controlWards": 0,
+              "kpPct": 62,
+              "items": [
+                3042,
+                2510,
+                3153,
+                3044,
+                1028,
+                2022
+              ],
+              "spells": [
+                "Flash",
+                "Barrier"
+              ]
+            },
+            {
+              "slot": "B5",
+              "role": "UTILITY",
+              "championId": 201,
+              "champion": "Braum",
+              "kills": 1,
+              "deaths": 0,
+              "assists": 22,
+              "cs": 20,
+              "csPerMin": 0.9,
+              "gold": 7276,
+              "dmgToChamps": 7291,
+              "dmgTaken": 12301,
+              "visionScore": 59,
+              "wardsPlaced": 25,
+              "wardsKilled": 5,
+              "controlWards": 11,
+              "kpPct": 62,
+              "items": [
+                3876,
+                3190,
+                3047,
+                3109,
+                0,
+                0
+              ],
+              "spells": [
+                "Heal",
+                "Flash"
+              ]
+            }
+          ]
+        },
+        {
+          "side": "red",
+          "win": false,
+          "objectives": {
+            "drakes": [],
+            "heralds": 0,
+            "barons": 0,
+            "towers": 0
+          },
+          "goldDiffAt14": -6966,
+          "players": [
+            {
+              "slot": "R1",
+              "role": "TOP",
+              "championId": 82,
+              "champion": "Mordekaiser",
+              "kills": 2,
+              "deaths": 7,
+              "assists": 0,
+              "cs": 164,
+              "csPerMin": 7.6,
+              "gold": 7432,
+              "dmgToChamps": 14331,
+              "dmgTaken": 25479,
+              "visionScore": 18,
+              "wardsPlaced": 8,
+              "wardsKilled": 0,
+              "controlWards": 0,
+              "kpPct": 29,
+              "items": [
+                1056,
+                3116,
+                3047,
+                6653,
+                0,
+                0
+              ],
+              "spells": [
+                "Ignite",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R2",
+              "role": "JUNGLE",
+              "championId": 56,
+              "champion": "Nocturne",
+              "kills": 1,
+              "deaths": 9,
+              "assists": 1,
+              "cs": 107,
+              "csPerMin": 4.9,
+              "gold": 6330,
+              "dmgToChamps": 5036,
+              "dmgTaken": 17742,
+              "visionScore": 30,
+              "wardsPlaced": 9,
+              "wardsKilled": 5,
+              "controlWards": 2,
+              "kpPct": 29,
+              "items": [
+                3006,
+                3077,
+                6696,
+                0,
+                0,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Smite"
+              ]
+            },
+            {
+              "slot": "R3",
+              "role": "MIDDLE",
+              "championId": 69,
+              "champion": "Cassiopeia",
+              "kills": 1,
+              "deaths": 7,
+              "assists": 0,
+              "cs": 140,
+              "csPerMin": 6.5,
+              "gold": 6146,
+              "dmgToChamps": 8385,
+              "dmgTaken": 19170,
+              "visionScore": 11,
+              "wardsPlaced": 7,
+              "wardsKilled": 1,
+              "controlWards": 0,
+              "kpPct": 14,
+              "items": [
+                3070,
+                6657,
+                3170,
+                3802,
+                2022,
+                0
+              ],
+              "spells": [
+                "Teleport",
+                "Flash"
+              ]
+            },
+            {
+              "slot": "R4",
+              "role": "BOTTOM",
+              "championId": 81,
+              "champion": "Ezreal",
+              "kills": 1,
+              "deaths": 4,
+              "assists": 2,
+              "cs": 95,
+              "csPerMin": 4.4,
+              "gold": 6221,
+              "dmgToChamps": 8323,
+              "dmgTaken": 12097,
+              "visionScore": 8,
+              "wardsPlaced": 5,
+              "wardsKilled": 0,
+              "controlWards": 0,
+              "kpPct": 43,
+              "items": [
+                3070,
+                3078,
+                3133,
+                0,
+                0,
+                0
+              ],
+              "spells": [
+                "Flash",
+                "Barrier"
+              ]
+            },
+            {
+              "slot": "R5",
+              "role": "UTILITY",
+              "championId": 777,
+              "champion": "Yone",
+              "kills": 2,
+              "deaths": 10,
+              "assists": 1,
+              "cs": 62,
+              "csPerMin": 2.9,
+              "gold": 6197,
+              "dmgToChamps": 7153,
+              "dmgTaken": 18452,
+              "visionScore": 40,
+              "wardsPlaced": 14,
+              "wardsKilled": 5,
+              "controlWards": 3,
+              "kpPct": 43,
+              "items": [
+                3144,
+                3877,
+                3033,
+                3006,
+                1036,
+                1036
+              ],
+              "spells": [
+                "Flash",
+                "Ignite"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

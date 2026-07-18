@@ -16,7 +16,9 @@ web/dist/
 # pipeline artifacts
 cache/
 pipeline/cache/
-public-data/daily/answers-*.json
+# TODO(pre-launch): re-ignore answers files once Supabase holds the answers
+# (until then the static site needs them to score guesses in local mode)
+# public-data/daily/answers-*.json
 
 # dev-only copies of daily artifacts (may include answers; CI copies fresh)
 web/public/daily/

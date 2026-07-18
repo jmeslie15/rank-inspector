@@ -1,0 +1,51 @@
+{
+  "puzzleId": 42,
+  "date": "2026-07-16",
+  "answers": [
+    {
+      "gameKey": "42-1",
+      "tier": 5,
+      "tierName": "Emerald",
+      "division": "II",
+      "superRegion": "EU",
+      "platform": "EUW1",
+      "medianTierIdx": 5
+    },
+    {
+      "gameKey": "42-2",
+      "tier": 1,
+      "tierName": "Bronze",
+      "division": "II",
+      "superRegion": "SEA",
+      "platform": "SG2",
+      "medianTierIdx": 1
+    },
+    {
+      "gameKey": "42-3",
+      "tier": 6,
+      "tierName": "Diamond",
+      "division": "II",
+      "superRegion": "NA",
+      "platform": "NA1",
+      "medianTierIdx": 6
+    },
+    {
+      "gameKey": "42-4",
+      "tier": 9,
+      "tierName": "Challenger",
+      "division": "I",
+      "superRegion": "BR_LATAM",
+      "platform": "BR1",
+      "medianTierIdx": 9
+    },
+    {
+      "gameKey": "42-5",
+      "tier": 7,
+      "tierName": "Master",
+      "division": "I",
+      "superRegion": "BR_LATAM",
+      "platform": "BR1",
+      "medianTierIdx": 7
+    }
+  ]
+}
