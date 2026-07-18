@@ -5,6 +5,7 @@ import StatChip from './StatChip'
 import RankDial from '../RankDial'
 import RegionPicker from '../RegionPicker'
 import { playLockIn } from '../../lib/sound'
+import { haptics } from '../../lib/haptics'
 import { totalScore } from '../../lib/share'
 import type { StatMode } from './PlayerRow'
 
@@ -36,28 +37,27 @@ export default function CaseFileScreen() {
 
   return (
     <div className="space-y-3">
-      {/* case header */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="font-display tracking-widest text-gold">
-          CASE {currentIndex + 1} <span className="text-dim">OF {puzzle.games.length}</span>
+      {/* case bar: gold plate + evidence chips + live score */}
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="plate plate-gold px-6 py-2.5 pl-5 font-display font-bold tracking-wider text-base">
+          CASE {currentIndex + 1} OF {puzzle.games.length}
         </div>
-        <div className="font-mono text-sm text-dim font-tabular">
-          Score so far: <span className="text-ink">{totalScore(records)}</span>
-        </div>
-      </div>
-
-      {/* evidence chips */}
-      <div className="flex flex-wrap gap-1.5">
         <StatChip label="Patch" value={game.patch} />
         <StatChip label="Duration" value={fmtDuration(game.durationSec)} />
         <StatChip label="Kills" value={`${totalKills}`} />
         {blueGd14 != null && (
           <StatChip
-            label="Gold Δ @14"
+            label="Gold Δ@14"
             value={`${blueGd14 > 0 ? '+' : ''}${(blueGd14 / 1000).toFixed(1)}k`}
             title="Blue-side gold lead at 14 minutes"
           />
         )}
+        <div className="ml-auto flex items-baseline gap-2">
+          <span className="font-mono text-[11px] tracking-[0.12em] text-faint">SCORE</span>
+          <span className="font-display font-bold text-2xl text-teal font-tabular anim-tick-flicker">
+            {totalScore(records)}
+          </span>
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_230px] gap-3 items-start">
@@ -78,7 +78,7 @@ export default function CaseFileScreen() {
             ))}
           </div>
           {game.teams.map((t) => (
-            <TeamPanel key={t.side} team={t} mode={mode} />
+            <TeamPanel key={t.side} team={t} mode={mode} gameKey={game.gameKey} />
           ))}
         </div>
 
@@ -92,6 +92,7 @@ export default function CaseFileScreen() {
               disabled={region === null || locked}
               onClick={() => {
                 playLockIn()
+                haptics.lockIn()
                 lockIn()
               }}
               className="w-full py-3 rounded font-display font-bold tracking-widest border transition-all disabled:opacity-40 disabled:cursor-not-allowed border-gold text-gold hover:bg-gold hover:text-bg active:scale-95"

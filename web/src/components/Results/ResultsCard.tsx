@@ -35,7 +35,9 @@ export default function ResultsCard() {
           {title.toUpperCase()}
         </div>
         {bullseyes >= 3 && (
-          <div className="text-gold font-display tracking-wider">🎯 TRIPLE BULLSEYE 🎯</div>
+          <div className="iridescent-text font-display font-bold tracking-wider">
+            🎯 TRIPLE BULLSEYE 🎯
+          </div>
         )}
 
         <div className="flex justify-center">

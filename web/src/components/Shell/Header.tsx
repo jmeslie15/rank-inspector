@@ -3,6 +3,33 @@ import { loadPref, savePref } from '../../lib/persist'
 import { setSoundEnabled } from '../../lib/sound'
 import HowToPlay from './HowToPlay'
 
+function HexButton({
+  onClick,
+  title,
+  pressed,
+  children,
+}: {
+  onClick: () => void
+  title: string
+  pressed?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      onClick={onClick}
+      title={title}
+      aria-pressed={pressed}
+      className="hex w-9 h-9 flex items-center justify-center text-teal text-sm font-display font-semibold transition-transform active:scale-90"
+      style={{
+        background: '#181f2a',
+        border: '1px solid rgba(41,193,201,.35)',
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
 export default function Header() {
   const [sound, setSound] = useState(() => {
     const on = loadPref('sound')
@@ -30,35 +57,41 @@ export default function Header() {
   }
 
   return (
-    <header className="border-b border-line bg-surface/60">
+    <header className="border-b border-line" style={{ background: 'linear-gradient(180deg,#131a24,#0d1218)' }}>
       <div className="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between">
-        <h1 className="font-display font-bold text-gold tracking-widest text-lg sm:text-xl">
-          🕵️ RANK INSPECTOR
-        </h1>
-        <div className="flex items-center gap-2 text-dim">
-          <button
-            onClick={toggleSound}
-            title="Sound"
-            aria-pressed={sound}
-            className="px-2 py-1 rounded hover:text-ink border border-transparent hover:border-line"
+        <div className="flex items-center gap-3">
+          {/* hex logo badge */}
+          <div
+            className="hex w-11 h-11 flex items-center justify-center shrink-0"
+            style={{ background: 'linear-gradient(160deg,#c8aa6e,#8a6b34)' }}
+            aria-hidden
           >
+            <div
+              className="hex w-8 h-8 flex items-center justify-center font-display font-bold text-gold text-sm"
+              style={{ background: '#0d1218' }}
+            >
+              RI
+            </div>
+          </div>
+          <div className="flex flex-col leading-tight">
+            <h1 className="font-display font-bold text-xl sm:text-2xl tracking-wide gold-gradient-text anim-logo-glow">
+              RANK INSPECTOR
+            </h1>
+            <span className="hidden sm:block font-mono text-[10px] tracking-[0.14em] text-faint">
+              DAILY SCOREBOARD CASEWORK
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <HexButton onClick={toggleSound} title="Sound" pressed={sound}>
             {sound ? '🔊' : '🔇'}
-          </button>
-          <button
-            onClick={toggleBigUi}
-            title="Big UI (stream mode)"
-            aria-pressed={bigUi}
-            className="px-2 py-1 rounded hover:text-ink border border-transparent hover:border-line font-display text-sm"
-          >
+          </HexButton>
+          <HexButton onClick={toggleBigUi} title="Big UI (stream mode)" pressed={bigUi}>
             {bigUi ? 'A−' : 'A+'}
-          </button>
-          <button
-            onClick={() => setShowHelp(true)}
-            title="How to play"
-            className="px-2 py-1 rounded hover:text-ink border border-transparent hover:border-line font-display"
-          >
+          </HexButton>
+          <HexButton onClick={() => setShowHelp(true)} title="How to play">
             ?
-          </button>
+          </HexButton>
         </div>
       </div>
       {showHelp && <HowToPlay onClose={() => setShowHelp(false)} />}

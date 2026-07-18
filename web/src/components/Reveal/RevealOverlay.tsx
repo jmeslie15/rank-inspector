@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useGameStore } from '../../state/gameStore'
 import { REGIONS, TIER_NAMES } from '../../lib/constants'
-import { isBullseye } from '../../lib/scoring'
 import { playBullseye, playMiss } from '../../lib/sound'
-import EmblemForge from './EmblemForge'
+import { haptics } from '../../lib/haptics'
+import EmblemForge, { type EmblemVerdict } from './EmblemForge'
 import CommunityBar from './CommunityBar'
 import { useCountUp } from './useCountUp'
 
@@ -20,17 +20,30 @@ export default function RevealOverlay() {
   const record = records[records.length - 1]
   const { answer, points, community } = record.result
   const diff = Math.abs(record.guessedTier - answer.tier)
-  const bullseye = isBullseye(points.rank, points.region)
-  const verdict = bullseye ? 'BULLSEYE' : diff === 0 ? 'EXACT TIER' : diff === 1 ? 'CLOSE' : 'DECEIVED'
-  const verdictColor = bullseye || diff === 0 ? 'text-gold' : diff === 1 ? 'text-teal' : 'text-blood'
+  const perfect = diff === 0 // exact rank read — the celebration treatment
+  const bullseye = perfect && points.region === 25
+  const emblemVerdict: EmblemVerdict = perfect ? 'perfect' : diff === 1 ? 'close' : 'miss'
+  const verdict = bullseye ? 'PERFECT READ' : perfect ? 'EXACT TIER' : diff === 1 ? 'CLOSE' : 'DECEIVED'
+  const verdictColor = perfect ? 'iridescent-text' : diff === 1 ? 'text-victory' : 'text-blood'
   const total = useCountUp(points.total, 900, skip ? 0 : 1400, skip)
   const isLast = puzzle ? currentIndex + 1 >= puzzle.games.length : false
   const regionLabel = REGIONS.find((r) => r.id === answer.superRegion)?.label ?? answer.superRegion
 
   useEffect(() => {
-    const t = setTimeout(() => (bullseye ? playBullseye() : diff >= 2 ? playMiss() : undefined), 600)
+    const t = setTimeout(() => {
+      if (perfect) {
+        playBullseye()
+        haptics.perfect()
+      } else if (diff >= 2) {
+        playMiss()
+        haptics.miss()
+      }
+    }, 600)
     return () => clearTimeout(t)
-  }, [bullseye, diff])
+  }, [perfect, diff])
+
+  const stage = (delay: number) =>
+    skip ? {} : ({ initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { delay } } as const)
 
   return (
     <AnimatePresence>
@@ -44,7 +57,10 @@ export default function RevealOverlay() {
         aria-label="Reveal"
       >
         <motion.div
-          className="case-card w-full max-w-md p-6 text-center space-y-4"
+          className={`relative w-full max-w-md rounded-lg ${
+            perfect ? '' : 'border'
+          } ${emblemVerdict === 'close' ? 'border-victory/40' : emblemVerdict === 'miss' ? 'border-blood/40' : ''}`}
+          style={{ background: 'linear-gradient(180deg,#161c25,#0d1218)' }}
           initial={skip ? false : { scale: 0.92, y: 16 }}
           animate={{
             scale: 1,
@@ -54,71 +70,75 @@ export default function RevealOverlay() {
           transition={{ x: { delay: 0.9, duration: 0.4 } }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="text-[10px] uppercase tracking-widest text-dim font-display">
-            Verdict — Case {currentIndex + 1}
-          </div>
+          {/* iridescent border + shimmer, perfect reads only */}
+          {perfect && !skip && <div className="iridescent-border" />}
+          {perfect && skip && <div className="iridescent-border" style={{ animation: 'none' }} />}
 
-          <EmblemForge tier={answer.tier} delay={skip ? 0 : 0.35} skip={skip} />
+          <div className="relative p-6 sm:p-8 text-center space-y-4 overflow-hidden rounded-lg">
+            {perfect && !skip && <div className="perfect-shimmer" />}
 
-          <motion.div
-            initial={skip ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: skip ? 0 : 0.9 }}
-          >
-            <div className={`font-display font-bold text-2xl tracking-widest ${verdictColor}`}>
-              {verdict}
-              {bullseye && ' 🎯'}
+            <div className="font-mono text-[11px] tracking-[0.16em] text-faint">
+              VERDICT — CASE {currentIndex + 1}
             </div>
-            <div className="text-sm text-dim mt-1">
-              {answer.tierName} {answer.division} · {regionLabel}
-              <span className="mx-1">·</span>
-              you said {TIER_NAMES[record.guessedTier]}
-              {points.region > 0 ? ' 🌍' : ''}
-            </div>
-          </motion.div>
 
-          <motion.div
-            className="font-display font-bold text-4xl text-ink font-tabular"
-            initial={skip ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: skip ? 0 : 1.3 }}
-          >
-            +{total}
-            <span className="text-base text-dim"> pts</span>
-            <div className="text-[11px] font-body font-normal text-dim mt-0.5">
-              rank {points.rank} · region {points.region}
-            </div>
-          </motion.div>
+            <EmblemForge tier={answer.tier} verdict={emblemVerdict} skip={skip} />
 
-          {community && (
-            <CommunityBar
-              community={community}
-              guessedTier={record.guessedTier}
-              trueTier={answer.tier}
-              delay={skip ? 0 : 1.7}
-              skip={skip}
-            />
-          )}
+            <motion.div {...stage(0.4)}>
+              <div className={`font-display font-bold text-3xl tracking-[0.05em] ${verdictColor}`}>
+                {verdict}
+                {bullseye && ' 🎯'}
+              </div>
+              <div className="font-mono text-[13px] text-dim mt-2">
+                {answer.tierName} {answer.division} · {regionLabel} · you said{' '}
+                {TIER_NAMES[record.guessedTier]}
+                {points.region > 0 ? ' 🌍' : ''}
+              </div>
+            </motion.div>
 
-          <motion.button
-            type="button"
-            onClick={advance}
-            className="w-full py-3 rounded font-display font-bold tracking-widest border border-teal text-teal hover:bg-teal hover:text-bg transition-colors"
-            initial={skip ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: skip ? 0 : 2.0 }}
-          >
-            {isLast ? 'CLOSE THE CASE' : 'NEXT CASE →'}
-          </motion.button>
-          {!skip && (
-            <button
-              type="button"
-              className="text-[11px] text-dim hover:text-ink"
-              onClick={() => setSkipped(true)}
+            <motion.div
+              className="font-display font-bold text-4xl text-ink font-tabular"
+              {...stage(0.6)}
             >
-              skip animation
-            </button>
-          )}
+              +{total}
+              <span className="text-base text-faint font-medium"> pts</span>
+              <div className="text-[11px] font-mono font-normal text-dim mt-1">
+                rank {points.rank} · region {points.region}
+              </div>
+            </motion.div>
+
+            {community && (
+              <CommunityBar
+                community={community}
+                guessedTier={record.guessedTier}
+                trueTier={answer.tier}
+                delay={skip ? 0 : 1.7}
+                skip={skip}
+              />
+            )}
+
+            <motion.button
+              type="button"
+              onClick={advance}
+              className={`relative w-full py-3.5 rounded font-display font-bold tracking-[0.08em] overflow-hidden transition-transform active:scale-[0.98] ${
+                perfect
+                  ? 'iridescent-text border-2 border-white/50'
+                  : 'text-teal border-2 border-teal/50 hover:bg-teal/10'
+              }`}
+              {...stage(1.0)}
+            >
+              {isLast ? 'CLOSE THE CASE' : 'NEXT CASE →'}
+              {!skip && !perfect && <span className="shimmer-band" />}
+            </motion.button>
+            {!skip && (
+              <button
+                type="button"
+                className="text-[11px] font-mono text-faint hover:text-ink"
+                onClick={() => setSkipped(true)}
+              >
+                skip animation
+              </button>
+            )}
+          </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>

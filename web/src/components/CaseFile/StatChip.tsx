@@ -8,12 +8,9 @@ export default function StatChip({
   title?: string
 }) {
   return (
-    <div
-      title={title}
-      className="flex items-baseline gap-1.5 px-2.5 py-1 rounded border border-line bg-bg/40"
-    >
-      <span className="text-[10px] uppercase tracking-wider text-dim">{label}</span>
-      <span className="font-mono text-sm font-tabular">{value}</span>
+    <div title={title} className="plate plate-teal flex items-baseline gap-2 px-4 py-2 pl-3.5">
+      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">{label}</span>
+      <span className="font-display font-semibold text-base font-tabular text-ink">{value}</span>
     </div>
   )
 }

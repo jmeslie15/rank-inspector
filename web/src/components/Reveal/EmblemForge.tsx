@@ -1,65 +1,119 @@
-import { motion } from 'framer-motion'
 import { TIER_COLORS, TIER_NAMES } from '../../lib/constants'
 
-// The true tier's emblem "forges" out of rising particles in its accent color.
+// Layered hex emblem with counter-rotating dashed rings (design spec §04).
+// verdict drives the treatment: 'perfect' = iridescent, 'close' = green pulse,
+// 'miss' = red pulse.
+export type EmblemVerdict = 'perfect' | 'close' | 'miss'
+
 export default function EmblemForge({
   tier,
-  delay,
+  verdict,
   skip,
 }: {
   tier: number
-  delay: number
+  verdict: EmblemVerdict
   skip: boolean
 }) {
-  const color = TIER_COLORS[tier]
-  const particles = skip ? [] : Array.from({ length: 14 }, (_, i) => i)
+  const tierColor = TIER_COLORS[tier]
+  const glowColor =
+    verdict === 'perfect' ? '#7ee8fa' : verdict === 'close' ? 'var(--victory)' : 'var(--blood)'
+  const pulseClass = skip
+    ? ''
+    : verdict === 'close'
+      ? 'anim-pulse-green'
+      : verdict === 'miss'
+        ? 'anim-pulse-red'
+        : 'anim-hex-in'
+  const bg =
+    verdict === 'perfect'
+      ? 'linear-gradient(160deg,#1a1420,#100c16)'
+      : verdict === 'close'
+        ? 'linear-gradient(160deg,#0f2a20,#0a1a15)'
+        : 'linear-gradient(160deg,#2a1418,#1a0e10)'
 
   return (
-    <div className="relative flex flex-col items-center">
-      {particles.map((i) => (
-        <motion.span
-          key={i}
-          className="absolute bottom-0 w-1.5 h-1.5 rounded-full"
-          style={{ background: color, left: `${18 + ((i * 47) % 64)}%` }}
-          initial={{ opacity: 0, y: 40, scale: 0.4 }}
-          animate={{ opacity: [0, 1, 0], y: -46 - ((i * 13) % 30), scale: 1 }}
-          transition={{ delay: delay + i * 0.04, duration: 0.7, ease: 'easeOut' }}
-        />
-      ))}
-      <motion.svg
-        width="92"
-        height="104"
-        viewBox="0 0 92 104"
-        initial={skip ? false : { opacity: 0, scale: 0.5, y: 24 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ delay, type: 'spring', stiffness: 260, damping: 18 }}
+    <div className="flex flex-col items-center">
+      <div
+        className={`hex relative flex items-center justify-center ${pulseClass}`}
+        style={{ width: 130, height: 130, background: bg }}
         aria-hidden
       >
-        {/* hextech shield crest */}
-        <polygon
-          points="46,4 84,22 84,62 46,100 8,62 8,22"
-          fill={`${color}22`}
-          stroke={color}
-          strokeWidth="3"
+        {/* outer dashed ring, slow spin */}
+        <div
+          className="absolute rounded-full"
+          style={{
+            width: 116,
+            height: 116,
+            border: `1px dashed ${verdict === 'perfect' ? 'rgba(255,255,255,.35)' : glowColor}`,
+            opacity: verdict === 'perfect' ? 1 : 0.5,
+            animation: skip ? undefined : 'slowSpin 9s linear infinite',
+          }}
         />
-        <polygon
-          points="46,20 70,32 70,58 46,84 22,58 22,32"
-          fill="none"
-          stroke={color}
-          strokeWidth="1.5"
-          opacity="0.7"
-        />
-        <circle cx="46" cy="46" r="9" fill={color} />
-      </motion.svg>
-      <motion.div
-        className="font-display font-bold tracking-widest text-lg mt-1"
-        style={{ color }}
-        initial={skip ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: delay + 0.25 }}
+        {/* mid hex: iridescent ring for perfect, solid verdict color otherwise */}
+        {verdict === 'perfect' ? (
+          <div
+            className="hex iridescent-gradient flex items-center justify-center"
+            style={{ width: 96, height: 96 }}
+          >
+            <div
+              className="hex relative flex items-center justify-center"
+              style={{ width: 88, height: 88, background: '#12101a' }}
+            >
+              <div
+                className="absolute rounded-full"
+                style={{
+                  width: 64,
+                  height: 64,
+                  border: '1px dashed rgba(255,255,255,.35)',
+                  animation: skip ? undefined : 'slowSpinRev 6s linear infinite',
+                }}
+              />
+              <div
+                className="relative z-10 w-4 h-4 rounded-full"
+                style={{
+                  background: 'radial-gradient(circle,#fff,#7ee8fa)',
+                  boxShadow: '0 0 18px #7ee8fa, 0 0 30px #ff6ec7',
+                }}
+              />
+            </div>
+          </div>
+        ) : (
+          <div
+            className="hex flex items-center justify-center"
+            style={{ width: 92, height: 92, background: glowColor }}
+          >
+            <div
+              className="hex relative flex items-center justify-center"
+              style={{ width: 84, height: 84, background: bg.includes('#0f2a20') ? '#0c211a' : '#1d1013' }}
+            >
+              <div
+                className="hex absolute"
+                style={{
+                  width: 62,
+                  height: 62,
+                  background: `linear-gradient(160deg, ${glowColor}4d, transparent)`,
+                  animation: skip ? undefined : 'slowSpinRev 6s linear infinite',
+                }}
+              />
+              <div
+                className="w-3.5 h-3.5 rounded-full"
+                style={{ background: tierColor, boxShadow: `0 0 14px ${tierColor}` }}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+      <div
+        className={`font-display font-bold tracking-[0.06em] text-xl mt-2 ${
+          skip ? '' : 'anim-fade-up'
+        } ${verdict === 'perfect' ? 'iridescent-text' : ''}`}
+        style={{
+          color: verdict === 'perfect' ? undefined : tierColor,
+          animationDelay: skip ? undefined : '0.3s',
+        }}
       >
         {TIER_NAMES[tier].toUpperCase()}
-      </motion.div>
+      </div>
     </div>
   )
 }

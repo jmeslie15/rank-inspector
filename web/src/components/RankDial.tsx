@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { TIER_COLORS, TIER_NAMES } from '../lib/constants'
+import { haptics } from '../lib/haptics'
 
 // The signature control: a vertical ladder from Iron (bottom) to Challenger
 // (top). Click a notch or use arrow keys; the handle springs between notches.
@@ -12,14 +13,19 @@ export default function RankDial({
   onChange: (tier: number) => void
   disabled?: boolean
 }) {
+  const set = (t: number) => {
+    if (t !== value) haptics.tick()
+    onChange(t)
+  }
+
   const handleKey = (e: React.KeyboardEvent) => {
     if (disabled) return
     if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
       e.preventDefault()
-      onChange(Math.min(9, value + 1))
+      set(Math.min(9, value + 1))
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
       e.preventDefault()
-      onChange(Math.max(0, value - 1))
+      set(Math.max(0, value - 1))
     }
   }
 
@@ -49,8 +55,8 @@ export default function RankDial({
               key={t}
               type="button"
               disabled={disabled}
-              onClick={() => onChange(t)}
-              className="relative flex items-center gap-2 px-2 py-[7px] rounded text-left transition-colors"
+              onClick={() => set(t)}
+              className="relative flex items-center gap-2 px-2 py-[7px] rounded text-left transition-transform active:scale-95"
               style={{
                 background: active ? `${TIER_COLORS[t]}26` : undefined,
               }}

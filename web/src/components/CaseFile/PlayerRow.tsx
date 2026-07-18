@@ -10,6 +10,7 @@ function k(n: number): string {
 
 export default function PlayerRow({ player, mode }: { player: PublicPlayer; mode: StatMode }) {
   const kda = `${player.kills}/${player.deaths}/${player.assists}`
+  const sideColor = player.slot.startsWith('B') ? 'var(--blue-side)' : 'var(--blood)'
 
   return (
     <div className="grid grid-cols-[minmax(0,1.6fr)_1fr_1fr_1fr] md:grid-cols-[minmax(0,1.7fr)_0.9fr_1fr_0.9fr_1fr_0.8fr_0.9fr_1.4fr] items-center gap-1.5 px-2 py-1.5 rounded hover:bg-bg/50 group text-xs sm:text-sm">
@@ -21,10 +22,13 @@ export default function PlayerRow({ player, mode }: { player: PublicPlayer; mode
         <img
           src={champIcon(player.champion)}
           alt={player.champion}
-          className="w-6 h-6 sm:w-7 sm:h-7 rounded shrink-0"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full shrink-0"
+          style={{ border: `2px solid ${sideColor}` }}
           loading="lazy"
         />
-        <span className="truncate text-dim group-hover:text-ink">{player.champion}</span>
+        <span className="truncate font-display font-semibold text-dim group-hover:text-ink">
+          {player.champion}
+        </span>
       </div>
 
       {/* KDA always visible */}
@@ -48,7 +52,7 @@ export default function PlayerRow({ player, mode }: { player: PublicPlayer; mode
       <div className="font-mono font-tabular text-right hidden md:block" title="CS (CS per minute)">
         {player.cs} <span className="text-dim">({player.csPerMin})</span>
       </div>
-      <div className="font-mono font-tabular text-right hidden md:block" title="Gold earned">
+      <div className="font-mono font-tabular text-right hidden md:block text-gold" title="Gold earned">
         {k(player.gold)}
       </div>
       <div className="font-mono font-tabular text-right hidden md:block" title="Damage to champions">
