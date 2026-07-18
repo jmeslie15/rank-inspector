@@ -1,9 +1,32 @@
-import { TIER_COLORS, TIER_NAMES } from '../../lib/constants'
+import { TIER_NAMES } from '../../lib/constants'
 
 // Layered hex emblem with counter-rotating dashed rings (design spec §04).
-// verdict drives the treatment: 'perfect' = iridescent, 'close' = green pulse,
-// 'miss' = red pulse.
-export type EmblemVerdict = 'perfect' | 'close' | 'miss'
+// The verdict grade drives every color in the emblem, matching the share
+// emojis: perfect = iridescent, close (1 off) = green, off (2 off) = amber,
+// miss (3+) = red. The breathing glow uses drop-shadow because clip-path
+// clips box-shadows.
+export type EmblemVerdict = 'perfect' | 'close' | 'off' | 'miss'
+
+const GRADE = {
+  close: {
+    glow: '#35c98c',
+    pulse: 'anim-pulse-green',
+    outerBg: 'linear-gradient(160deg,#0f2a20,#0a1a15)',
+    innerBg: '#0c211a',
+  },
+  off: {
+    glow: '#e8b23a',
+    pulse: 'anim-pulse-amber',
+    outerBg: 'linear-gradient(160deg,#2a2114,#1a150e)',
+    innerBg: '#211a0c',
+  },
+  miss: {
+    glow: '#e5484d',
+    pulse: 'anim-pulse-red',
+    outerBg: 'linear-gradient(160deg,#2a1418,#1a0e10)',
+    innerBg: '#1d1013',
+  },
+} as const
 
 export default function EmblemForge({
   tier,
@@ -14,28 +37,25 @@ export default function EmblemForge({
   verdict: EmblemVerdict
   skip: boolean
 }) {
-  const tierColor = TIER_COLORS[tier]
-  const glowColor =
-    verdict === 'perfect' ? '#7ee8fa' : verdict === 'close' ? 'var(--victory)' : 'var(--blood)'
-  const pulseClass = skip
-    ? ''
-    : verdict === 'close'
-      ? 'anim-pulse-green'
-      : verdict === 'miss'
-        ? 'anim-pulse-red'
-        : 'anim-hex-in'
-  const bg =
-    verdict === 'perfect'
-      ? 'linear-gradient(160deg,#1a1420,#100c16)'
-      : verdict === 'close'
-        ? 'linear-gradient(160deg,#0f2a20,#0a1a15)'
-        : 'linear-gradient(160deg,#2a1418,#1a0e10)'
+  const perfect = verdict === 'perfect'
+  const grade = perfect ? null : GRADE[verdict]
+  const pulseClass = skip ? '' : perfect ? 'anim-pulse-perfect' : grade!.pulse
+  // reduced-motion / skipped reveals still get a static verdict-colored glow —
+  // the color feedback must land even with animation off
+  const staticGlow = skip
+    ? `drop-shadow(0 0 14px ${perfect ? 'rgba(126,232,250,.5)' : `${grade!.glow}99`})`
+    : undefined
 
   return (
     <div className="flex flex-col items-center">
       <div
         className={`hex relative flex items-center justify-center ${pulseClass}`}
-        style={{ width: 130, height: 130, background: bg }}
+        style={{
+          width: 130,
+          height: 130,
+          background: perfect ? 'linear-gradient(160deg,#1a1420,#100c16)' : grade!.outerBg,
+          filter: staticGlow,
+        }}
         aria-hidden
       >
         {/* outer dashed ring, slow spin */}
@@ -44,13 +64,13 @@ export default function EmblemForge({
           style={{
             width: 116,
             height: 116,
-            border: `1px dashed ${verdict === 'perfect' ? 'rgba(255,255,255,.35)' : glowColor}`,
-            opacity: verdict === 'perfect' ? 1 : 0.5,
+            border: `1px dashed ${perfect ? 'rgba(255,255,255,.35)' : grade!.glow}`,
+            opacity: perfect ? 1 : 0.5,
             animation: skip ? undefined : 'slowSpin 9s linear infinite',
           }}
         />
-        {/* mid hex: iridescent ring for perfect, solid verdict color otherwise */}
-        {verdict === 'perfect' ? (
+        {/* mid hex ring: iridescent for perfect, grade color otherwise */}
+        {perfect ? (
           <div
             className="hex iridescent-gradient flex items-center justify-center"
             style={{ width: 96, height: 96 }}
@@ -80,24 +100,24 @@ export default function EmblemForge({
         ) : (
           <div
             className="hex flex items-center justify-center"
-            style={{ width: 92, height: 92, background: glowColor }}
+            style={{ width: 92, height: 92, background: grade!.glow }}
           >
             <div
               className="hex relative flex items-center justify-center"
-              style={{ width: 84, height: 84, background: bg.includes('#0f2a20') ? '#0c211a' : '#1d1013' }}
+              style={{ width: 84, height: 84, background: grade!.innerBg }}
             >
               <div
                 className="hex absolute"
                 style={{
                   width: 62,
                   height: 62,
-                  background: `linear-gradient(160deg, ${glowColor}4d, transparent)`,
+                  background: `linear-gradient(160deg, ${grade!.glow}4d, transparent)`,
                   animation: skip ? undefined : 'slowSpinRev 6s linear infinite',
                 }}
               />
               <div
                 className="w-3.5 h-3.5 rounded-full"
-                style={{ background: tierColor, boxShadow: `0 0 14px ${tierColor}` }}
+                style={{ background: grade!.glow, boxShadow: `0 0 14px ${grade!.glow}` }}
               />
             </div>
           </div>
@@ -106,9 +126,9 @@ export default function EmblemForge({
       <div
         className={`font-display font-bold tracking-[0.06em] text-xl mt-2 ${
           skip ? '' : 'anim-fade-up'
-        } ${verdict === 'perfect' ? 'iridescent-text' : ''}`}
+        } ${perfect ? 'iridescent-text' : ''}`}
         style={{
-          color: verdict === 'perfect' ? undefined : tierColor,
+          color: perfect ? undefined : grade!.glow,
           animationDelay: skip ? undefined : '0.3s',
         }}
       >

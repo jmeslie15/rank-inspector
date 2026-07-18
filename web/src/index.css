@@ -103,13 +103,23 @@ body {
   from { opacity: 0; transform: rotate(-10deg) scale(0.7); }
   to { opacity: 1; transform: rotate(0) scale(1); }
 }
+/* clip-path swallows box-shadow, so the breathing glow uses drop-shadow,
+   which follows the clipped hex outline */
 @keyframes hexPulseRed {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0), 0 0 30px 0 rgba(229, 72, 77, 0.25) inset; }
-  50% { box-shadow: 0 0 55px 10px rgba(229, 72, 77, 0.45), 0 0 30px 0 rgba(229, 72, 77, 0.35) inset; }
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(229, 72, 77, 0.3)); }
+  50% { filter: drop-shadow(0 0 24px rgba(229, 72, 77, 0.75)); }
 }
 @keyframes hexPulseGreen {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(53, 201, 140, 0), 0 0 30px 0 rgba(53, 201, 140, 0.25) inset; }
-  50% { box-shadow: 0 0 55px 10px rgba(53, 201, 140, 0.45), 0 0 30px 0 rgba(53, 201, 140, 0.35) inset; }
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(53, 201, 140, 0.3)); }
+  50% { filter: drop-shadow(0 0 24px rgba(53, 201, 140, 0.75)); }
+}
+@keyframes hexPulseAmber {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(232, 178, 58, 0.3)); }
+  50% { filter: drop-shadow(0 0 24px rgba(232, 178, 58, 0.75)); }
+}
+@keyframes hexPulsePerfect {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(126, 232, 250, 0.35)); }
+  50% { filter: drop-shadow(0 0 22px rgba(255, 110, 199, 0.65)); }
 }
 @keyframes fadeUpIn {
   from { opacity: 0; transform: translateY(10px); }
@@ -152,6 +162,12 @@ body {
 }
 .anim-pulse-green {
   animation: hexRotateIn 0.5s ease-out both, hexPulseGreen 2.4s ease-in-out infinite 0.5s;
+}
+.anim-pulse-amber {
+  animation: hexRotateIn 0.5s ease-out both, hexPulseAmber 2.4s ease-in-out infinite 0.5s;
+}
+.anim-pulse-perfect {
+  animation: hexRotateIn 0.5s ease-out both, hexPulsePerfect 2.4s ease-in-out infinite 0.5s;
 }
 .anim-fade-up {
   animation: fadeUpIn 0.4s ease-out both;

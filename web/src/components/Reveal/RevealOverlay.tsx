@@ -22,9 +22,25 @@ export default function RevealOverlay() {
   const diff = Math.abs(record.guessedTier - answer.tier)
   const perfect = diff === 0 // exact rank read — the celebration treatment
   const bullseye = perfect && points.region === 25
-  const emblemVerdict: EmblemVerdict = perfect ? 'perfect' : diff === 1 ? 'close' : 'miss'
-  const verdict = bullseye ? 'PERFECT READ' : perfect ? 'EXACT TIER' : diff === 1 ? 'CLOSE' : 'DECEIVED'
-  const verdictColor = perfect ? 'iridescent-text' : diff === 1 ? 'text-victory' : 'text-blood'
+  const emblemVerdict: EmblemVerdict =
+    perfect ? 'perfect' : diff === 1 ? 'close' : diff === 2 ? 'off' : 'miss'
+  const verdict = bullseye
+    ? 'PERFECT READ'
+    : perfect
+      ? 'EXACT TIER'
+      : diff === 1
+        ? 'CLOSE'
+        : diff === 2
+          ? 'OFF THE MARK'
+          : 'DECEIVED'
+  const verdictColor =
+    perfect
+      ? 'iridescent-text'
+      : diff === 1
+        ? 'text-victory'
+        : diff === 2
+          ? 'text-[#e8b23a]'
+          : 'text-blood'
   const total = useCountUp(points.total, 900, skip ? 0 : 1400, skip)
   const isLast = puzzle ? currentIndex + 1 >= puzzle.games.length : false
   const regionLabel = REGIONS.find((r) => r.id === answer.superRegion)?.label ?? answer.superRegion
@@ -34,7 +50,8 @@ export default function RevealOverlay() {
       if (perfect) {
         playBullseye()
         haptics.perfect()
-      } else if (diff >= 2) {
+      } else if (diff >= 3) {
+        // full "deceived" sting reserved for real misses; amber (2 off) stays quiet
         playMiss()
         haptics.miss()
       }
@@ -57,15 +74,21 @@ export default function RevealOverlay() {
         aria-label="Reveal"
       >
         <motion.div
-          className={`relative w-full max-w-md rounded-lg ${
-            perfect ? '' : 'border'
-          } ${emblemVerdict === 'close' ? 'border-victory/40' : emblemVerdict === 'miss' ? 'border-blood/40' : ''}`}
+          className={`relative w-full max-w-md rounded-lg ${perfect ? '' : 'border'} ${
+            emblemVerdict === 'close'
+              ? 'border-victory/40'
+              : emblemVerdict === 'off'
+                ? 'border-[#e8b23a]/40'
+                : emblemVerdict === 'miss'
+                  ? 'border-blood/40'
+                  : ''
+          }`}
           style={{ background: 'linear-gradient(180deg,#161c25,#0d1218)' }}
           initial={skip ? false : { scale: 0.92, y: 16 }}
           animate={{
             scale: 1,
             y: 0,
-            x: skip || diff < 2 ? 0 : [0, -7, 7, -4, 4, 0], // glitch shake on a big miss
+            x: skip || diff < 3 ? 0 : [0, -7, 7, -4, 4, 0], // glitch shake on a real miss only
           }}
           transition={{ x: { delay: 0.9, duration: 0.4 } }}
           onClick={(e) => e.stopPropagation()}

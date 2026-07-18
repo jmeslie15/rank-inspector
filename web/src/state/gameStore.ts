@@ -41,12 +41,15 @@ export const useGameStore = create<GameState>((set, get) => ({
       const puzzle = await fetchPuzzle(date)
       const saved = loadRun(date)
       if (saved && saved.puzzleId === puzzle.puzzleId) {
+        // derive position from answered records so a refresh mid-reveal
+        // can never replay an already-answered case
+        const done = saved.records.length >= puzzle.games.length
         set({
           puzzle,
           date,
           records: saved.records,
-          currentIndex: saved.currentIndex,
-          phase: saved.done ? 'results' : 'guessing',
+          currentIndex: done ? puzzle.games.length - 1 : saved.records.length,
+          phase: done ? 'results' : 'guessing',
           dialTier: 4,
           region: null,
         })
